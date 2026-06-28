@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+  <head>
+    <title>게시판</title>
+
+    <!-- static 폴더 안의 style.css 연결 -->
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+
+  <body>
+    <!-- 페이지 제목 -->
+    <h1>게시판</h1>
+
+    <!-- 글쓰기 폼 -->
+    <form action="/write" method="POST" onsubmit="return checkForm();">
+      <!-- 제목 입력칸 -->
+      <p>
+        <label>제목</label><br />
+        <input
+          type="text"
+          name="title"
+          id="title"
+          placeholder="제목을 입력하세요"
+        />
+      </p>
+
+      <!-- 본문 입력칸 -->
+      <p>
+        <label>내용</label><br />
+        <textarea name="content" rows="10" cols="50"></textarea>
+      </p>
+
+      <!-- 작성 완료 버튼 -->
+      <button type="submit">작성하기</button>
+    </form>
+
+    <!-- 구분선 -->
+    <hr />
+
+    <!-- 게시글 목록 -->
+    <h2>게시글 목록</h2>
+    <ul>
+      <!-- posts 리스트 개수만큼 반복해서 글 제목 보여줌 -->
+      {% for post in posts %}
+      <li>{{ post[1] }}</li>
+      {% endfor %}
+    </ul>
+
+    <!-- static 폴더 안의 app.js 연결 -->
+    <script src="/static/app.js"></script>
+  </body>
+</html>

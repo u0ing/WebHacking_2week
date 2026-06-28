@@ -1,0 +1,9 @@
+/* h1 태그(게시판 제목)의 글자 색을 파란색으로 */
+h1 {
+  color: blue;
+}
+
+/* button 태그(작성하기 버튼)의 배경색을 노란색으로 */
+button {
+  background-color: yellow;
+}
